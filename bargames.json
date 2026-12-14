@@ -1,0 +1,37 @@
+{
+  "id": "houseitems",
+  "name": "House Items",
+  "kind": "app",
+  "version": "0.1.0",
+  "image": "ghcr.io/thezigpc/venuebox-houseitems:0.1.0",
+  "port": 3019,
+  "sdk": { "version": "0.34.0", "level": 2 },
+  "routes": {
+    "player": "/",
+    "admin": "/admin"
+  },
+  "routing": { "basePath": true },
+  "health": "/health",
+  "views": [
+    {
+      "id": "desk",
+      "name": "Lending desk (staff)",
+      "path": "/desk",
+      "touch": true,
+      "staff": true
+    }
+  ],
+  "adminLinks": [
+    {
+      "path": "/desk",
+      "name": "Lending desk"
+    }
+  ],
+  "members": { "lookup": true },
+  "events": ["x-houseitems-still-out"],
+  "commands": [],
+  "brandable": ["displayName", "tagline", "accent"],
+  "resources": { "memory": "256m", "cpus": 1 },
+  "network": { "internet": false },
+  "env": { "DATA_DIR": "/data" }
+}

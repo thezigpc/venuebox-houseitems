@@ -1,0 +1,18 @@
+node_modules
+**/node_modules
+**/dist
+**/*.tsbuildinfo
+.git
+.github
+.vscode
+.claude
+**/test
+*.log
+.env
+.env.*
+# Runtime data (admin password hash, settings, items, loans, the log) lives in the /data volume,
+# never baked into the image.
+data
+cloudflared
+
+e2e
