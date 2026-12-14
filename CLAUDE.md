@@ -15,7 +15,7 @@ prefix means it's built for a box). It also runs standalone for development, wit
    borrower is staff-only. `server/test/box.test.ts` "no phone number is ever kept…" checks the
    responses, the data files, the server output, events and attention.
 2. **Least access to members.** The manifest declares `"members": { "lookup": true }` only
-   (SDK 0.34.0, box 0.53.0), never `manage` or `read`. That's why loans keep the display name:
+   (SDK 0.34.0+, box 0.53.0), never `manage` or `read`. That's why loans keep the display name:
    `describeMember` would need `read`. One lookup per press of Find, never per keystroke (the
    box allows 30 a minute, and 20 misses in 10 minutes).
 3. **The desk is staff only.** `/api/desk` takes a staff session, or a box screen whose signed
@@ -29,7 +29,7 @@ prefix means it's built for a box). It also runs standalone for development, wit
   the GameBroker session (ListAgents; its name starts with "GameBroker") as "SDK requests".
 - Pattern sources (read only): `C:\CodeProjects\VenueboxCheckIn` (staff gate, desk-view access,
   phone parsing), `C:\CodeProjects\VenueboxPhotoWall` (layout, Docker, attention).
-- Vendored: `vendor/bargames-sdk-0.34.0.tgz`, `vendor/bargames-gamekit-0.10.6.tgz`. New versions
+- Vendored: `vendor/bargames-sdk-0.34.1.tgz`, `vendor/bargames-gamekit-0.10.6.tgz`. New versions
   arrive under new file names; update both package.json entries (server and client), never
   overwrite a tarball (the lockfile pins its hash).
 

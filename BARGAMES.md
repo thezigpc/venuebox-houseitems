@@ -2,7 +2,7 @@
 
 **Level 2** (hosted, branded, connected): an app (`kind: "app"`) with no rooms and no commands.
 
-- **SDK:** 0.34.0, vendored at `vendor/bargames-sdk-0.34.0.tgz` (needs box 0.53.0 for member lookup).
+- **SDK:** 0.34.1, vendored at `vendor/bargames-sdk-0.34.1.tgz` (member lookup needs box 0.53.0; 0.34.1 keeps the attention `count`).
 - **Game kit:** 0.10.6, vendored at `vendor/bargames-gamekit-0.10.6.tgz` (the kit repo's `dist-pack` build).
 - **Manifest:** [bargames.json](bargames.json), `houseitems` 0.1.0, port 3019, `"routing": { "basePath": true }`.
 
@@ -71,8 +71,6 @@ the box (the desk view was checked with the mock's pretend screen).
 1. **Done in SDK 0.34.0 / box 0.53.0 (2026-12-14), in use:** a narrow members permission,
    `"members": { "lookup": true }`, so an app that puts things on a member's record doesn't need
    `manage` (the whole book).
-2. **`bg.setAttention` drops `count`** (SDK 0.34.0, `dist/server.js` `setAttention`): it cleans each
-   item to `{ level, message, actionPath }`, so the `AttentionItem.count` badge (SDK 0.21.0) never
-   reaches the box. House Items sends `count` with both of its items. Reported to GameBroker
-   2026-12-14. When it's fixed, `server/test/box.test.ts` will see `count` arrive and need its
-   expected lists updated.
+2. **Fixed in SDK 0.34.1 (2026-12-14), in use:** `bg.setAttention` dropped `count`, so the
+   Tonight badge number never reached the box. 0.34.1 keeps a whole number from 1 to 9999; no box
+   update needed (the box reads `count` since 0.32.0). `server/test/box.test.ts` checks it arrives.

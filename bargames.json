@@ -5,7 +5,7 @@
   "version": "0.1.0",
   "image": "ghcr.io/thezigpc/venuebox-houseitems:0.1.0",
   "port": 3019,
-  "sdk": { "version": "0.34.0", "level": 2 },
+  "sdk": { "version": "0.34.1", "level": 2 },
   "routes": {
     "player": "/",
     "admin": "/admin"

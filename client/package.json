@@ -10,7 +10,7 @@
   },
   "dependencies": {
     "@bargames/gamekit": "file:../vendor/bargames-gamekit-0.10.6.tgz",
-    "@bargames/sdk": "file:../vendor/bargames-sdk-0.34.0.tgz",
+    "@bargames/sdk": "file:../vendor/bargames-sdk-0.34.1.tgz",
     "@houseitems/shared": "*",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"

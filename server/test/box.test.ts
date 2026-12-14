@@ -121,7 +121,7 @@ test("closing on box hours: the Tonight alert, one event a night, the messaging 
   assert.equal(s.closing.reason, "hours");
   await wait(40);
   await t.bg.flush();
-  assert.deepEqual(core.attention, [{ level: "warn", message: "3 items still out at closing", actionPath: "/desk" }]);
+  assert.deepEqual(core.attention, [{ level: "warn", message: "3 items still out at closing", count: 3, actionPath: "/desk" }]);
   const still = core.events.filter((e) => e.type === "x-houseitems-still-out");
   assert.equal(still.length, 1);
   assert.deepEqual(still[0].data, { count: 3 });
@@ -142,7 +142,7 @@ test("closing on box hours: the Tonight alert, one event a night, the messaging 
   const ann = s.out.find((l) => l.who.name === "Ann")!;
   await t.send("POST", `/api/desk/loans/${ann.id}/return`, {}, token);
   await wait(40);
-  assert.deepEqual(core.attention, [{ level: "warn", message: "2 items still out at closing", actionPath: "/desk" }]);
+  assert.deepEqual(core.attention, [{ level: "warn", message: "2 items still out at closing", count: 2, actionPath: "/desk" }]);
 
   // 5 AM: a new day. Sam's chargers never came back.
   t.clock.now += 2 * HOUR;
@@ -150,7 +150,7 @@ test("closing on box hours: the Tonight alert, one event a night, the messaging 
   assert.equal(s.closing.active, false);
   assert.equal(s.unreturned.length, 1);
   await wait(40);
-  assert.deepEqual(core.attention, [{ level: "info", message: "2 items never came back", actionPath: "/admin#unreturned" }]);
+  assert.deepEqual(core.attention, [{ level: "info", message: "2 items never came back", count: 2, actionPath: "/admin#unreturned" }]);
   assert.equal(notifier.notices.at(-1)!.reason, "unreturned");
 
   // Sam comes back next week: the desk says so.
