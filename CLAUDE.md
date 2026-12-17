@@ -78,8 +78,9 @@ app from starting rather than being overwritten.
 
 ## Releases
 Repo: https://github.com/thezigpc/venuebox-houseitems (public, `main`; the owner asked for it
-2026-12-17). Publishing the image and installing on the box still wait for the owner. When they
-do: bump `version` and the `image` tag together. **Any push to `main` that touches
+2026-12-17). **0.1.0 is published** (owner's OK 2026-12-17, run 49995550000) and pulls without a
+GitHub sign-in; GameBroker installs it on the box. For a new version: bump `version` and the `image`
+tag together, and push only once the owner OKs publishing it. **Any push to `main` that touches
 `bargames.json` builds and publishes the image** (`.github/workflows/publish-image.yml`); don't
 push such a change before the owner says to publish. The workflow's comment says a new repo's
 first push skips the filter, but here it didn't: that run started and was cancelled at 15 s,

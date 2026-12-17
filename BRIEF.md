@@ -1,8 +1,8 @@
 # Venuebox House Items: brief
 
 **Status: 0.1.0 built (2026-12-14)**, tested on this PC and on a mock box. It's on GitHub
-(thezigpc/venuebox-houseitems, since 2026-12-17). It isn't published as an image or installed on
-the venue box yet: those wait for the owner. See CLAUDE.md and BARGAMES.md.
+(thezigpc/venuebox-houseitems, since 2026-12-17). The 0.1.0 image was published 2026-12-17
+for GameBroker to install on the venue box. See CLAUDE.md and BARGAMES.md.
 
 **You would be building a box-only app module** for the Bar Games box (the "Venuebox"
 prefix means it only works on a box). The platform lives in `C:\CodeProjects\GameBroker`
