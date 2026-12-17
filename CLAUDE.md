@@ -1,4 +1,4 @@
-﻿# House Items: project notes
+# House Items: project notes
 
 Staff lend house items (a phone charger, a cue ball, darts, a blanket) to a guest by phone number
 (a venue member, found by the box) or by a typed name, and the app keeps track until each one
@@ -12,7 +12,7 @@ prefix means it's built for a box). It also runs standalone for development, wit
    E.164 only to call `bg.members.lookup`, and then forgets it. It is never stored, logged, put
    in an event or sent to a page. A loan keeps the member id plus the display name and *masked*
    number the box answered. Guests never see anything about anyone: every route that names a
-   borrower is staff-only. `server/test/box.test.ts` "no phone number is ever keptâ€¦" checks the
+   borrower is staff-only. `server/test/box.test.ts` "no phone number is ever kept…" checks the
    responses, the data files, the server output, events and attention.
 2. **Least access to members.** The manifest declares `"members": { "lookup": true }` only
    (SDK 0.34.0+, box 0.53.0), never `manage` or `read`. That's why loans keep the display name:
@@ -40,7 +40,7 @@ npm workspaces, TypeScript, Express 4, React 18 + Vite 5, Node 22, tests with `n
   Check-in), the 4 AM day start (`day.ts`).
 - `server/`:
   - `ledger.ts`: the rules. Items (counted: owned/lost; tagged: tags `ok`/`lost`/`retired`), loans
-    (`out` â†’ `unreturned` at the 4 AM rollover), lending, returns, lost and found, write-off.
+    (`out` → `unreturned` at the 4 AM rollover), lending, returns, lost and found, write-off.
     Synchronous in memory, saved to `items.json` / `loans.json` after each change.
   - `logBook.ts`: `log.jsonl`, kept 90 days (`LOG_DAYS`), searched in memory.
   - `closing.ts`: `closingState()`, pure. Box hours first (`venueOpen`), else the app's own
@@ -62,7 +62,7 @@ app from starting rather than being overwritten.
 - `npm test` (25 tests), `npm run typecheck`, `npm run build`, `npx bargames validate .`.
 - Mock box (from Git Bash, `MSYS_NO_PATHCONV=1` or `/houseitems` becomes a Windows path):
   `MSYS_NO_PATHCONV=1 npx bargames mock-box . --base /houseitems --game http://127.0.0.1:3119 --port 7289 --core-port 7299`,
-  then `MSYS_NO_PATHCONV=1 BG_GAME_ID=houseitems BG_CORE_URL=http://127.0.0.1:7299 BG_GAME_TOKEN=dev-token PORT=3119 BG_BASE_PATH=/houseitems DATA_DIR='C:\â€¦\a fresh folder' node server/dist/index.js`
+  then `MSYS_NO_PATHCONV=1 BG_GAME_ID=houseitems BG_CORE_URL=http://127.0.0.1:7299 BG_GAME_TOKEN=dev-token PORT=3119 BG_BASE_PATH=/houseitems DATA_DIR='C:\…\a fresh folder' node server/dist/index.js`
   (`DATA_DIR` a **Windows** path). `npx bargames check --game http://127.0.0.1:3119`.
 - Browser check: `e2e/desk.cjs` (Playwright; install it outside the repo, e.g. in the scratchpad,
   and run it there with `CHROME=<chromium path>` if its own browser version isn't installed). It
