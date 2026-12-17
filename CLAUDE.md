@@ -77,6 +77,8 @@ app from starting rather than being overwritten.
 - Other sessions run servers too: check ports are free first, and stop only your own PIDs.
 
 ## Releases
-No GitHub repo, push, publish or install on the box until the owner says so (2026-12-14). When
-they do: bump `version` and the `image` tag together; the first publish needs the package made
-public on GHCR (integration guide step 10).
+Repo: https://github.com/thezigpc/venuebox-houseitems (public, `main`; the owner asked for it
+2026-12-17). Publishing the image and installing on the box still wait for the owner. When they
+do: bump `version` and the `image` tag together. The very first image build has to be started by
+hand (`gh workflow run publish-image.yml`), because a new repo's first push skips the paths
+filter, and then the package has to be made public on GHCR (integration guide step 10).
