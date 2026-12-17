@@ -79,6 +79,10 @@ app from starting rather than being overwritten.
 ## Releases
 Repo: https://github.com/thezigpc/venuebox-houseitems (public, `main`; the owner asked for it
 2026-12-17). Publishing the image and installing on the box still wait for the owner. When they
-do: bump `version` and the `image` tag together. The very first image build has to be started by
-hand (`gh workflow run publish-image.yml`), because a new repo's first push skips the paths
-filter, and then the package has to be made public on GHCR (integration guide step 10).
+do: bump `version` and the `image` tag together. **Any push to `main` that touches
+`bargames.json` builds and publishes the image** (`.github/workflows/publish-image.yml`); don't
+push such a change before the owner says to publish. The workflow's comment says a new repo's
+first push skips the filter, but here it didn't: that run started and was cancelled at 15 s,
+before anything was published (2026-12-17). To publish 0.1.0 without a change:
+`gh workflow run publish-image.yml`. Then make the package public on GHCR (integration guide
+step 10).
