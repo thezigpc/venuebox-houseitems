@@ -1,8 +1,8 @@
-# Venuebox House Items: brief
+﻿# Venuebox House Items: brief
 
 **Status: 0.1.0 built (2026-12-14)**, tested on this PC and on a mock box. It's on GitHub
-(thezigpc/venuebox-houseitems, since 2026-12-17). The 0.1.0 image was published 2026-12-17
-for GameBroker to install on the venue box. See CLAUDE.md and BARGAMES.md.
+(thezigpc/venuebox-houseitems, since 2026-12-17). 0.1.0 was published and installed on the
+venue box 2026-12-17. See CLAUDE.md and BARGAMES.md.
 
 **You would be building a box-only app module** for the Bar Games box (the "Venuebox"
 prefix means it only works on a box). The platform lives in `C:\CodeProjects\GameBroker`
@@ -70,8 +70,8 @@ back.
     0.34.0 and box 0.53.0, which is on the venue box (2026-12-14)**. So 0.1.0 declares
     `lookup` only, never `manage`:
     - The manifest declares `"members": { "lookup": true }`, and the venue switches it on
-      under Settings → Members.
-    - `bg.members.lookup({ phone })` → `{ memberId, displayName, maskedPhone?,
+      under Settings â†’ Members.
+    - `bg.members.lookup({ phone })` â†’ `{ memberId, displayName, maskedPhone?,
       checkedInRecently } | undefined`.
     - Limits: 30 lookups a minute, and 20 that find nobody in 10 minutes, then 429. Look up
       only when staff submit the number, never per keystroke.

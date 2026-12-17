@@ -61,10 +61,16 @@ discuss it first). When it is, implement `GuestNotifier` with the box's call; no
   printed `lookup houseitems: 00000000000000a1`, `lookup houseitems: nobody`,
   `● event x-houseitems-still-out {"count":3}` and `attention [warn] 2 items still out at closing`.
 
-**Not tested:** the image (Docker isn't on this PC; the CI build will be the first), a real box
-(not installed: waiting for the owner), the venue's Settings → Members switch on a real box (the
-mock box allows lookup as soon as the manifest declares it), and a real touch screen plugged into
-the box (the desk view was checked with the mock's pretend screen).
+**On the venue box (2026-12-17, reported by GameBroker):** 0.1.0 installed and on, box 0.53.0,
+container healthy, the page answers 200 through the gateway, and the box's own checks pass. The box's
+two notes match `validate`'s warnings: the image isn't pinned by digest, and there's no
+`routes.table` (fine for a desk app).
+
+**Not tested yet:** using the app on the real box (the desk, a loan, closing, the Tonight alert);
+phone lookup there (the venue hasn't turned on Settings → Members for House Items, so until then
+lookups are refused and the desk lends by typed name; the mock box allows lookup as soon as the
+manifest declares it); and a real touch screen plugged into the box (the desk view was checked
+with the mock's pretend screen).
 
 ## SDK requests
 
